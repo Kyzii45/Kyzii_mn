@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KYZII_MN - Content Creator. Gaming, live streams, and awesome content.">
+    <meta name="theme-color" content="#1a0a2e">
+
+    <!-- SEO / Open Graph -->
+    <meta property="og:title" content="KYZII_MN - Content Creator">
+    <meta property="og:description" content="Gaming content, stream live, entertaining the community and creating awesome content.">
+    <meta property="og:type" content="website">
+
+    <title>KYZII_MN | Content Creator</title>
+
+    <style>
+        /* ============================================================
+           RESET & ROOT
+           ============================================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-deep: #0a0418;
+            --bg-primary: #120924;
+            --bg-card: rgba(18, 9, 36, 0.55);
+            --accent: #B8FF1A;
+            --accent-glow: rgba(184, 255, 26, 0.25);
+            --accent-dim: rgba(184, 255, 26, 0.08);
+            --text-primary: #f0edf5;
+            --text-secondary: #b0a6c4;
+            --text-muted: #6b5e82;
+            --purple-400: #a78bfa;
+            --purple-500: #8b5cf6;
+            --purple-700: #5b21b6;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+            --shadow-card: 0 2px 24px rgba(0, 0, 0, 0.35);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-display: 'Clash Display', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================================
+           BACKGROUND
+           ============================================================ */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-gradient {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 60% at 50% -10%, rgba(139, 92, 246, 0.35) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 50% at 85% 60%, rgba(184, 255, 26, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 45% 40% at 10% 35%, rgba(139, 92, 246, 0.18) 0%, transparent 55%),
+                var(--bg-deep);
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, black 25%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, black 25%, transparent 70%);
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
+            animation: orbDrift 14s ease-in-out infinite alternate;
+        }
+        .bg-orb--1 {
+            width: 420px;
+            height: 420px;
+            background: var(--purple-500);
+            top: -120px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        .bg-orb--2 {
+            width: 300px;
+            height: 300px;
+            background: var(--purple-700);
+            bottom: -80px;
+            left: -80px;
+            animation-delay: -6s;
+            animation-duration: 17s;
+        }
+        .bg-orb--3 {
+            width: 200px;
+            height: 200px;
+            background: rgba(184, 255, 26, 0.2);
+            top: 50%;
+            left: 60%;
+            animation-delay: -3s;
+            animation-duration: 12s;
+        }
+
+        @keyframes orbDrift {
+            0%   { transform: translate(0, 0) scale(1); }
+            33%  { transform: translate(40px, -30px) scale(1.08); }
+            66%  { transform: translate(-20px, 25px) scale(0.94); }
+            100% { transform: translate(15px, -10px) scale(1.03); }
+        }
+
+        /* ============================================================
+           NAVIGATION
+           ============================================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 14px 24px;
+            transition: var(--transition-smooth);
+        }
+        .nav--scrolled {
+            background: rgba(10, 4, 24, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.12);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav__inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav__logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav__logo:hover { color: var(--accent); }
+        .nav__logo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 14px var(--accent-glow);
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { box-shadow: 0 0 8px var(--accent-glow); }
+            50% { box-shadow: 0 0 22px var(--accent), 0 0 40px var(--accent-glow); }
+        }
+
+        .nav__links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav__link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.925rem;
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            transition: var(--transition-fast);
+            position: relative;
+        }
+        .nav__link:hover {
+            color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        /* Hamburger */
+        .nav__hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+        .nav__hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--text-primary);
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+            transform-origin: center;
+        }
+        .nav__hamburger--active span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+        .nav__hamburger--active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .nav__hamburger--active span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        /* Mobile menu overlay */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(8, 3, 20, 0.94);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-smooth);
+        }
+        .mobile-menu--open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .mobile-menu__link {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+        .mobile-menu__link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition-spring);
+            transform: translateX(-50%);
+        }
+        .mobile-menu__link:hover {
+            color: var(--accent);
+        }
+        .mobile-menu__link:hover::after {
+            width: 100%;
+        }
+
+        /* ============================================================
+           HERO SECTION
+           ============================================================ */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 60px;
+        }
+
+        .hero__container {
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            background: var(--bg-card);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            animation: fadeInUp 0.7s ease-out both;
+            animation-delay: 0.1s;
+        }
+        .badge__dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+
+        /* Heading */
+        .hero__heading {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            animation: fadeInUp 0.7s ease-out both;
+            animation-delay: 0.2s;
+            margin-bottom: 12px;
+        }
+        .hero__heading .highlight {
+            background: linear-gradient(135deg, var(--accent) 0%, #a3e635 60%, #d9f99d 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 18px var(--accent-glow));
+        }
+
+        .hero__subtitle {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            font-weight: 500;
+            color: var(--purple-400);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            animation: fadeInUp 0.7s ease-out both;
+            animation-delay: 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .hero__description {
+            max-width: 560px;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.75;
+            animation: fadeInUp 0.7s ease-out both;
+            animation-delay: 0.4s;
+            margin-bottom: 36px;
+        }
+
+        /* Buttons */
+        .hero__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            animation: fadeInUp 0.7s ease-out both;
+            animation-delay: 0.5s;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 30px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            font-family: var(--font-sans);
+            letter-spacing: 0.01em;
+        }
+        .btn--primary {
+            background: var(--accent);
+            color: #0a0418;
+            box-shadow: 0 4px 28px rgba(184, 255, 26, 0.3);
+        }
+        .btn--primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 36px rgba(184, 255, 26, 0.45);
+        }
+        .btn--primary:active {
+            transform: translateY(0);
+        }
+        .btn--ghost {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .btn--ghost:hover {
+            background: rgba(139, 92, 246, 0.14);
+            border-color: rgba(139, 92, 246, 0.55);
+            transform: translateY(-2px);
+            color: var(--accent);
+        }
+
+        /* Stats */
+        .hero__stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 0.7s ease-out both;
+            animation-delay: 0.6s;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: var(--radius-lg);
+            padding: 24px 36px;
+            text-align: center;
+            min-width: 150px;
+            transition: var(--transition-fast);
+        }
+        .stat-card:hover {
+            border-color: rgba(184, 255, 26, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--accent-glow);
+        }
+        .stat-card__value {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.2;
+        }
+        .stat-card__label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           ANIMATIONS
+           ============================================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .fade-in--visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+
+        /* Samsung S23: 360×780, plus general mobile up to 768px */
+        @media (max-width: 768px) {
+            .nav__links {
+                display: none;
+            }
+            .nav__hamburger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 100px 18px 50px;
+            }
+
+            .hero__stats {
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 18px 22px;
+                min-width: 100px;
+                flex: 1 1 calc(50% - 12px);
+                max-width: 160px;
+                border-radius: var(--radius-md);
+            }
+            .stat-card__value {
+                font-size: 1.5rem;
+            }
+            .stat-card__label {
+                font-size: 0.78rem;
+            }
+
+            .btn {
+                padding: 13px 26px;
+                font-size: 0.9rem;
+            }
+
+            .badge {
+                font-size: 0.8rem;
+                padding: 7px 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            /* Samsung S23 specific: 360px wide */
+            .hero__heading {
+                font-size: 2.4rem;
+            }
+            .hero__subtitle {
+                font-size: 0.95rem;
+            }
+            .hero__description {
+                font-size: 0.925rem;
+            }
+            .stat-card {
+                padding: 14px 16px;
+                min-width: 90px;
+                border-radius: var(--radius-sm);
+            }
+            .stat-card__value {
+                font-size: 1.35rem;
+            }
+            .hero__actions {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+            }
+            .btn {
+                justify-content: center;
+            }
+            .nav {
+                padding: 10px 16px;
+            }
+            .nav__logo {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Large screens */
+        @media (min-width: 1200px) {
+            .hero__container {
+                padding: 0 40px;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700,800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="bg-layer">
+        <div class="bg-gradient"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-orb bg-orb--1"></div>
+        <div class="bg-orb bg-orb--2"></div>
+        <div class="bg-orb bg-orb--3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav__inner">
+            <a href="#" class="nav__logo" aria-label="KYZII_MN Home">
+                <span class="nav__logo-dot"></span>
+                KYZII_MN
+            </a>
+            <ul class="nav__links" id="navLinks">
+                <li><a href="https://www.tiktok.com/@kyzii_mn?_r=1&_t=ZS-98Dz2ZCVAAC" class="nav__link" target="_blank" rel="noopener">TikTok</a></li>
+                <li><a href="https://www.youtube.com/@Foxygamer-y9y" class="nav__link" target="_blank" rel="noopener">YouTube</a></li>
+                <li><a href="https://www.instagram.com/kyzii_mn?igsh=MW90c3FobjlpYmZweg==" class="nav__link" target="_blank" rel="noopener">Instagram</a></li>
+            </ul>
+            <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="https://www.tiktok.com/@kyzii_mn?_r=1&_t=ZS-98Dz2ZCVAAC" class="mobile-menu__link" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@Foxygamer-y9y" class="mobile-menu__link" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/kyzii_mn?igsh=MW90c3FobjlpYmZweg==" class="mobile-menu__link" target="_blank" rel="noopener">Instagram</a>
+    </div>
+
+    <!-- Hero -->
+    <main class="hero">
+        <div class="hero__container">
+
+            <!-- Badge -->
+            <div class="badge">
+                <span class="badge__dot"></span>
+                Welcome everyone 👋
+            </div>
+
+            <!-- Heading -->
+            <h1 class="hero__heading fade-in">
+                I'm <span class="highlight">KYZII_MN!</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="hero__subtitle fade-in">Content Creator</p>
+
+            <!-- Description -->
+            <p class="hero__description fade-in">
+                Gaming content, stream live, entertaining the community and creating awesome content.
+            </p>
+
+            <!-- Actions -->
+            <div class="hero__actions fade-in">
+                <a href="https://www.youtube.com/@Foxygamer-y9y" class="btn btn--primary" target="_blank" rel="noopener">
+                    ▶ Watch Content
+                </a>
+                <a href="https://www.tiktok.com/@kyzii_mn?_r=1&_t=ZS-98Dz2ZCVAAC" class="btn btn--ghost" target="_blank" rel="noopener">
+                    + Follow Me
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="hero__stats fade-in">
+                <div class="stat-card">
+                    <div class="stat-card__value">50</div>
+                    <div class="stat-card__label">Videos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__value">105</div>
+                    <div class="stat-card__label">Followers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card__value">11</div>
+                    <div class="stat-card__label">Live Streams</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================================
+         JAVASCRIPT
+         ============================================================ -->
+    <script>
+        (function () {
+            'use strict';
+
+            // --- DOM refs ---
+            const navbar = document.getElementById('navbar');
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const fadeEls = document.querySelectorAll('.fade-in');
+
+            let menuOpen = false;
+
+            // --- Scroll: navbar background ---
+            function onScroll() {
+                const scrolled = window.scrollY > 20;
+                navbar.classList.toggle('nav--scrolled', scrolled);
+            }
+
+            // --- Toggle mobile menu ---
+            function toggleMenu() {
+                menuOpen = !menuOpen;
+                hamburger.classList.toggle('nav__hamburger--active', menuOpen);
+                hamburger.setAttribute('aria-expanded', String(menuOpen));
+                mobileMenu.classList.toggle('mobile-menu--open', menuOpen);
+                document.body.style.overflow = menuOpen ? 'hidden' : '';
+            }
+
+            function closeMenu() {
+                if (!menuOpen) return;
+                menuOpen = false;
+                hamburger.classList.remove('nav__hamburger--active');
+                hamburger.setAttribute('aria-expanded', 'false');
+                mobileMenu.classList.remove('mobile-menu--open');
+                document.body.style.overflow = '';
+            }
+
+            // Close menu when a mobile link is clicked
+            mobileMenu.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // --- Intersection Observer: fade-in on scroll ---
+            if ('IntersectionObserver' in window && fadeEls.length) {
+                var observer = new IntersectionObserver(
+                    function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('fade-in--visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    { threshold: 0.15, rootMargin: '0px 0px -30px 0px' }
+                );
+                fadeEls.forEach(function (el) { observer.observe(el); });
+            } else {
+                // Fallback: show immediately
+                fadeEls.forEach(function (el) { el.classList.add('fade-in--visible'); });
+            }
+
+            // --- Events ---
+            window.addEventListener('scroll', onScroll, { passive: true });
+            hamburger.addEventListener('click', toggleMenu);
+
+            // Close mobile menu on Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && menuOpen) closeMenu();
+            });
+
+            // Run initial scroll check
+            onScroll();
+        })();
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"3279d41ec7804124a29acc6e692f9a2b","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
